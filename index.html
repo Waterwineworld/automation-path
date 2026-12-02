@@ -286,7 +286,7 @@ function clipList(m,w,k,label){
   var req=list.filter(function(x){return !x.c.o}),clipT=0,fullT=0,seen={};
   req.forEach(function(x){clipT+=x.c.e-x.c.s;if(!seen[x.c.v]){seen[x.c.v]=1;fullT+=x.c.len}});
   var head='<div class="clips-head"><span><b>'+label+'</b> · '+req.length+(req.length===1?" clip":" clips")+'</span><span>'+dur(clipT)+(fullT>clipT+30?" instead of "+dur(fullT)+" of full videos":"")+"</span></div>";
-  head+=EMBED?'<p class="clips-tip">Each clip plays here and stops by itself at the end of the useful part.</p>':'<p class="clips-tip">Each clip opens on YouTube in a new tab, already at the useful part. Stop at the time shown, then come back.</p>';
+  head+=EMBED?'<p class="clips-tip">Each clip plays here and stops by itself at the end of the useful part.</p>':'<p class="clips-tip">Each clip opens on YouTube in a new tab, already at the useful part. Stop at the time shown, then come back. For clips that stop by themselves, use the <a href="https://waterwineworld.github.io/automation-path/" target="_blank" rel="noopener">GitHub version</a>.</p>';
   return '<div class="clips">'+head+list.map(function(x){
     var c=x.c,key=m+"."+w.n+"."+x.i,isP=playing===key;
     var range=c.whole?"Whole video":ts(c.s)+"–"+ts(c.e)+" of "+ts(c.len);
